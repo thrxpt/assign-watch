@@ -20,21 +20,18 @@ function OptionsContent() {
         <header className="flex items-center gap-3.5">
           <img
             alt="Assign Watch"
-            className="size-10 shrink-0"
-            height={40}
+            className="size-12 shrink-0"
+            height={48}
             src={browser.runtime.getURL("/icons/128.png")}
-            width={40}
+            width={48}
           />
-          <div className="flex min-w-0 flex-col gap-0.5">
-            <div className="flex items-center gap-2">
-              <h1 className="font-semibold text-xl tracking-tight">
-                Assign Watch
-              </h1>
-              <span className="rounded-full border bg-secondary px-2 py-0.5 font-medium text-secondary-foreground text-xs tabular-nums">
-                v{browser.runtime.getManifest().version}
-              </span>
-            </div>
-            <p className="text-muted-foreground text-sm">{t("settings")}</p>
+          <div className="flex min-w-0 flex-col justify-between gap-1">
+            <h1 className="font-semibold text-xl leading-6 tracking-tight">
+              Assign Watch
+            </h1>
+            <p className="text-muted-foreground text-sm leading-5">
+              {t("settings")}
+            </p>
           </div>
         </header>
 
@@ -43,7 +40,7 @@ function OptionsContent() {
           <AssignmentsSettingsSection />
         </main>
 
-        <SettingsFooter />
+        <SettingsFooter version={browser.runtime.getManifest().version} />
       </div>
     </div>
   );

@@ -112,9 +112,17 @@ describe("Options page", () => {
     await languageStorage.setValue("en");
     const container = await renderOptions();
 
-    expect(container.querySelector("header")).not.toBeNull();
+    const header = container.querySelector("header");
+    const footer = container.querySelector("footer");
+    expect(header).not.toBeNull();
+    expect(header?.querySelector("h1")?.textContent).toBe("Assign Watch");
+    expect(header?.querySelector("p")?.textContent).toBe("Settings");
+    expect(header?.textContent).not.toContain("v1.9.2");
     expect(container.querySelector("main")).not.toBeNull();
-    expect(container.querySelector("footer")).not.toBeNull();
+    expect(footer).not.toBeNull();
+    expect(footer?.querySelector(":scope > div > span")?.textContent).toBe(
+      "v1.9.2"
+    );
 
     const sectionHeadings = [
       ...container.querySelectorAll("main section h2"),
