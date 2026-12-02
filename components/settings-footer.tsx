@@ -9,7 +9,7 @@ export function SettingsFooter() {
   return (
     <footer className="flex flex-col gap-4">
       <Separator />
-      <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs">
+      <div className="flex flex-wrap items-center justify-around gap-x-8 gap-y-2 text-xs">
         <a
           className="inline-flex items-center gap-1.5 rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           href="https://app.leb2.org"
