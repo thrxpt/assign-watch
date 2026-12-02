@@ -8,7 +8,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import App from "@/entrypoints/content/app";
 import { I18nProvider } from "@/lib/use-i18n";
 
-import "@/assets/tailwind.css";
+import tailwindCss from "@/assets/tailwind.css?inline";
 
 const QUERY_STALE_TIME_MS = 5 * 60 * 1000;
 const QUERY_GC_TIME_MS = 10 * 60 * 1000;
@@ -25,10 +25,11 @@ const queryClient = new QueryClient({
 });
 
 export default defineContentScript({
-  cssInjectionMode: "ui",
+  cssInjectionMode: "manual",
   async main(ctx) {
     const ui = await createShadowRootUi(ctx, {
       anchor: "body",
+      css: tailwindCss.replaceAll(":root", ":host"),
       name: "assign-watch-ui",
       onMount: (container) => {
         const app = document.createElement("div");

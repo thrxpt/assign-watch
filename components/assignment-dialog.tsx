@@ -1,5 +1,5 @@
 import { Calendar, LayoutList, Settings } from "lucide-react";
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import type { ComponentProps } from "react";
 
 import { AssignmentFilters } from "@/components/assignment-filters";
@@ -96,6 +96,28 @@ export function AssignmentDialog({
   userId,
 }: AssignmentDialogProps) {
   const { t } = useI18n();
+  const contentRef = useRef<HTMLDivElement>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
+  const setContentRef = useCallback((node: HTMLDivElement | null) => {
+    contentRef.current = node;
+    if (!node) {
+      return;
+    }
+
+    const active = document.activeElement;
+    const root = node.getRootNode();
+    const isInsideHost =
+      (active instanceof Node && node.contains(active)) ||
+      (root instanceof ShadowRoot && active === root.host);
+
+    if (!isInsideHost) {
+      returnFocusRef.current =
+        active instanceof HTMLElement && active !== document.body
+          ? active
+          : null;
+      node.focus({ preventScroll: true });
+    }
+  }, []);
   const [activeTab, setActiveTab] = useState<"list" | "calendar">("list");
   const [exitingAssignmentIds, setExitingAssignmentIds] = useState<
     ReadonlySet<number>
@@ -229,7 +251,9 @@ export function AssignmentDialog({
       <Dialog onOpenChange={onOpenChange} open={isOpen}>
         <DialogContent
           className="p-6 sm:max-w-3xl"
-          initialFocus={false}
+          finalFocus={returnFocusRef}
+          initialFocus={contentRef}
+          ref={setContentRef}
           showCloseButton={false}
         >
           <ManualDueDateProvider
