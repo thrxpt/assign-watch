@@ -101,6 +101,8 @@ saving: กำลังบันทึก…
 
 # Settings & links
 settings: การตั้งค่า
+settings_general: ทั่วไป
+settings_assignments: รายการงาน
 language: ภาษา
 language_description: เลือกภาษาที่ต้องการใช้แสดงผล
 language_auto: อัตโนมัติ

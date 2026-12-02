@@ -64,6 +64,10 @@ describe("i18n", () => {
       );
       expect(translate("settings", "en")).toBe("Settings");
       expect(translate("settings", "th")).toBe("การตั้งค่า");
+      expect(translate("settings_general", "en")).toBe("General");
+      expect(translate("settings_general", "th")).toBe("ทั่วไป");
+      expect(translate("settings_assignments", "en")).toBe("Assignments");
+      expect(translate("settings_assignments", "th")).toBe("รายการงาน");
       expect(translate("language", "en")).toBe("Language");
       expect(translate("language", "th")).toBe("ภาษา");
       expect(translate("language_description", "en")).toBe(

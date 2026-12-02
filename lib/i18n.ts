@@ -89,6 +89,8 @@ export type TranslationKey =
   | "cancel"
   | "saving"
   | "settings"
+  | "settings_general"
+  | "settings_assignments"
   | "language"
   | "language_description"
   | "language_auto"
