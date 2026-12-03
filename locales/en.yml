@@ -101,6 +101,8 @@ saving: Saving…
 
 # Settings & links
 settings: Settings
+settings_general: General
+settings_assignments: Assignments
 language: Language
 language_description: Choose your preferred display language.
 language_auto: Auto
