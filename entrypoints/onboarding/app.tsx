@@ -71,8 +71,6 @@ function OnboardingContent() {
             "group relative h-10 overflow-hidden"
           )}
           href="https://app.leb2.org/class"
-          rel="noopener noreferrer"
-          target="_blank"
         >
           <span className="mr-8 text-primary-foreground transition-opacity duration-500 group-hover:opacity-0">
             {t("onboarding_get_started")}
